@@ -1,0 +1,66 @@
+
+### TaskNest REST API Testing
+
+@baseUrl = http://127.0.0.1:5000
+@taskId = 6b1d74e926d2ab5dc9ed03e3
+
+
+### 1. TEST SERVER CONNECTION
+GET {{baseUrl}}/
+
+
+### 2. CREATE TASK - POST
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Complete TaskNest Assignment",
+  "description": "Develop and test the collaborative task management API.",
+  "isCompleted": false,
+  "dueDate": "2026-12-20"
+}
+
+
+### 3. GET ALL TASKS
+GET {{baseUrl}}/api/tasks
+
+
+### 4. GET COMPLETED TASKS
+GET {{baseUrl}}/api/tasks?completed=true
+
+
+### 5. GET ONE TASK BY ID
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+
+### 6. UPDATE TASK - PUT
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "TaskNest Assignment - Updated",
+  "isCompleted": true
+}
+
+
+### 7. DELETE TASK
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+### 8. TEST INVALID TASK CREATION
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This task has no title.",
+  "isCompleted": false
+}
+### 9. TEST NONEXISTENT TASK
+GET {{baseUrl}}/api/tasks/507f1f77bcf86cd799439011
+### 10. TEST INVALID TASK UPDATE
+PUT {{baseUrl}}/api/tasks/507f1f77bcf86cd799439011
+Content-Type: application/json
+
+{
+  "title": ""
+}
+### 11. TEST UNKNOWN ROUTE
+GET {{baseUrl}}/api/unknown
