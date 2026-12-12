@@ -1,4 +1,3 @@
-
 # TaskNest – Collaborative Task Management REST API
 
 ## 1. Project Overview
@@ -9,13 +8,13 @@ The application is developed using Node.js and Express.js, with MongoDB Atlas as
 
 ## 2. Technologies Used
 
-- Node.js – JavaScript runtime environment.
-- Express.js – Backend web framework.
-- MongoDB Atlas – Cloud-based NoSQL database.
-- Mongoose – MongoDB object modeling library.
-- dotenv – Environment variable management.
-- CORS – Cross-Origin Resource Sharing.
-- VS Code REST Client – API testing tool.
+- **Node.js** – JavaScript runtime environment.
+- **Express.js** – Backend web framework.
+- **MongoDB Atlas** – Cloud-based NoSQL database.
+- **Mongoose** – MongoDB object modeling library.
+- **dotenv** – Environment variable management.
+- **CORS** – Cross-Origin Resource Sharing.
+- **VS Code REST Client** – API testing tool.
 
 ## 3. Main Features
 
@@ -49,9 +48,6 @@ TaskNest/
 ├── routes/
 │   └── taskRoutes.js
 │
-├── screenshots/
-│
-├── .env
 ├── .env.example
 ├── .gitignore
 ├── api.http
@@ -75,8 +71,10 @@ Make sure the following are installed:
 
 ### Step 1: Clone the Repository
 
+Clone the project from GitHub:
+
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/sabin-dev11/TaskNest.git
 ```
 
 Navigate into the project folder:
@@ -86,6 +84,8 @@ cd TaskNest
 ```
 
 ### Step 2: Install Dependencies
+
+Install the required project dependencies:
 
 ```bash
 npm install
@@ -104,7 +104,7 @@ MONGO_URI=your_mongodb_atlas_connection_string
 
 Replace the example connection string with your own MongoDB Atlas connection string.
 
-**Important:** Never upload your `.env` file or database credentials to GitHub.
+**Important:** Never upload your `.env` file or database credentials to GitHub. The `.gitignore` file prevents sensitive environment files from being committed.
 
 ### Step 4: Start the Server
 
@@ -134,14 +134,16 @@ http://localhost:5000/
 
 ## 6. API Endpoints
 
+The following endpoints are available in TaskNest:
+
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | /api/tasks | Create a new task |
-| GET | /api/tasks | Retrieve all tasks |
-| GET | /api/tasks?completed=true | Retrieve completed tasks |
-| GET | /api/tasks/:id | Retrieve one task |
-| PUT | /api/tasks/:id | Update a task |
-| DELETE | /api/tasks/:id | Delete a task |
+| POST | `/api/tasks` | Create a new task |
+| GET | `/api/tasks` | Retrieve all tasks |
+| GET | `/api/tasks?completed=true` | Retrieve completed tasks |
+| GET | `/api/tasks/:id` | Retrieve one task |
+| PUT | `/api/tasks/:id` | Update a task |
+| DELETE | `/api/tasks/:id` | Delete a task |
 
 ## 7. Task Data Structure
 
@@ -149,13 +151,13 @@ Each task contains the following fields:
 
 | Field | Data Type | Description |
 |---|---|---|
-| _id | ObjectId | Unique task identifier |
-| title | String | Required task title |
-| description | String | Optional task description |
-| isCompleted | Boolean | Task completion status |
-| dueDate | Date | Optional task deadline |
-| createdAt | Date | Automatically generated creation date |
-| updatedAt | Date | Automatically updated modification date |
+| `_id` | ObjectId | Unique task identifier |
+| `title` | String | Required task title |
+| `description` | String | Optional task description |
+| `isCompleted` | Boolean | Task completion status |
+| `dueDate` | Date | Optional task deadline |
+| `createdAt` | Date | Automatically generated creation date |
+| `updatedAt` | Date | Automatically updated modification date |
 
 ## 8. API Testing
 
@@ -175,7 +177,7 @@ The `api.http` file contains requests for:
 10. Testing invalid task updates.
 11. Testing unknown routes.
 
-Successful and unsuccessful requests were checked using HTTP status codes and JSON responses.
+Requests can be executed directly from the `api.http` file using the REST Client extension. The responses can be checked using HTTP status codes and JSON data.
 
 ## 9. Error Handling
 
@@ -215,4 +217,5 @@ The application uses Mongoose to define the task schema and perform database ope
 
 ## 12. Repository
 
-GitHub Repository: YOUR_PUBLIC_GITHUB_REPOSITORY_URL
+**GitHub Repository:** [TaskNest – Collaborative Task Management REST API](https://github.com/sabin-dev11/TaskNest)
+
